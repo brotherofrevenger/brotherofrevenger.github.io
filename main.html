@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Я - студент ВШЭ</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Небольшой рассказ о моей учёбе в ВШЭ">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    figure {
+      margin: 15px 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    th, td {
+      border: 1px solid gray;
+      padding: 5px 10px;
+    }
+
+    col {
+      background-color: #edf3fa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Я - студент ВШЭ</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="feedback.html">Обратная связь</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section>
+      <h2>Учёба в Вышке</h2>
+      <article>
+        <h3>Как проходят занятия</h3>
+        <p>Я учусь в <abbr title="Высшая школа экономики">ВШЭ</abbr>. На лекциях я записываю примеры, а на семинарах пробую повторить их самостоятельно. Мне <em>проще разобраться</em> в теме, когда можно сразу проверить результат.</p>
+
+        <h4>Практика по HTML</h4>
+        <p>На занятиях по веб-разработке я учусь делать страницы. Сначала разбираюсь со <strong>структурой страницы</strong>, потом добавляю текст, картинку и <mark>форму обратной связи</mark>.</p>
+        <figure>
+          <img src="html5.png" width="360" height="243" alt="Эмблема HTML5 с цифрой 5 на оранжевом щите">
+          <figcaption>Эмблема HTML5 с первого слайда лекции по HTML.</figcaption>
+        </figure>
+
+        <h5>Как я проверяю страницы</h5>
+        <ol>
+          <li>Сохраняю файлы и обновляю страницу в браузере клавишей <kbd>F5</kbd>.</li>
+          <li>Проверяю, открывается ли вторая страница по ссылке.</li>
+          <li>Пробую заполнить форму и очистить поля.</li>
+        </ol>
+        <details>
+          <summary>Посмотреть пример ссылки</summary>
+          <h6>Переход к форме</h6>
+          <pre><code>&lt;a href="feedback.html"&gt;
+  Обратная связь
+&lt;/a&gt;</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section>
+      <h2>Как я планирую день</h2>
+      <table>
+        <caption>Пример учебного дня</caption>
+        <colgroup>
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Что делаю</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><time datetime="10:00">10:00</time></td>
+            <td>Слушаю лекцию</td>
+          </tr>
+          <tr>
+            <td><time datetime="12:00">12:00</time></td>
+            <td>Разбираю примеры на семинаре</td>
+          </tr>
+          <tr>
+            <td><time datetime="16:00">16:00</time></td>
+            <td>Делаю домашнее задание</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>Всего</th>
+            <td><data value="3">3 дела</data></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <aside>
+      <h2>Что пригодилось на практике</h2>
+      <dl>
+        <dt>HTML</dt>
+        <dd>Задаёт структуру страницы.</dd>
+        <dt>CSS</dt>
+        <dd>Помогает оформить текст и таблицу.</dd>
+      </dl>
+    </aside>
+  </main>
+  <hr>
+  <footer>
+    <address><a href="feedback.html">Оставить свой отзыв</a></address>
+  </footer>
+</body>
+</html>
