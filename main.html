@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Небольшой рассказ о моей учёбе в ВШЭ">
-  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="image.png" type="image/png">
   <style>
     figure {
       margin: 15px 0;
@@ -13,7 +13,6 @@
 
     img {
       max-width: 100%;
-      height: auto;
     }
 
     th, td {
@@ -32,8 +31,8 @@
   </header>
   <nav>
     <ul>
-      <li><a href="index.html">Главная</a></li>
-      <li><a href="feedback.html">Обратная связь</a></li>
+      <li><a href="main.html">Главная</a></li>
+      <li><a href="opros.html">Обратная связь</a></li>
     </ul>
   </nav>
   <main>
@@ -41,13 +40,13 @@
       <h2>Учёба в Вышке</h2>
       <article>
         <h3>Как проходят занятия</h3>
-        <p>Я учусь в <abbr title="Высшая школа экономики">ВШЭ</abbr>. На лекциях я записываю примеры, а на семинарах пробую повторить их самостоятельно. Мне <em>проще разобраться</em> в теме, когда можно сразу проверить результат.</p>
+        <p>Я учусь в <abbr title="Высшая школа экономики">ВШЭ</abbr>. Стараюсь ходить на все пары и сдавать домашние задания <strong>вовремя</strong>. Мне <em>проще</em>, когда мне помогают друзья разобраться в новых темах. Пропускать пары <mark>ПЛОХО</mark>, это признак лентяя!</p>
 
         <h4>Практика по HTML</h4>
-        <p>На занятиях по веб-разработке я учусь делать страницы. Сначала разбираюсь со <strong>структурой страницы</strong>, потом добавляю текст, картинку и <mark>форму обратной связи</mark>.</p>
+        <p>На занятиях по веб-программированию я учусь работать с новыми языками, такими как html, css, js. Язык js чем-то мне напоминает c++.</p>
         <figure>
-          <img src="html5.png" width="360" height="243" alt="Эмблема HTML5 с цифрой 5 на оранжевом щите">
-          <figcaption>Эмблема HTML5 с первого слайда лекции по HTML.</figcaption>
+          <img src="image.png" width="360" alt="Эмблема HTML5 с цифрой 5 на оранжевом щите">
+          <figcaption>Эмблема HTML.</figcaption>
         </figure>
 
         <h5>Как я проверяю страницы</h5>
@@ -59,9 +58,7 @@
         <details>
           <summary>Посмотреть пример ссылки</summary>
           <h6>Переход к форме</h6>
-          <pre><code>&lt;a href="feedback.html"&gt;
-  Обратная связь
-&lt;/a&gt;</code></pre>
+          <pre><code>href="opros.html"</code></pre>
         </details>
       </article>
     </section>
@@ -81,16 +78,16 @@
         </thead>
         <tbody>
           <tr>
-            <td><time datetime="10:00">10:00</time></td>
-            <td>Слушаю лекцию</td>
+            <td><time datetime="11:10">11.10</time> - <time datetime="12:30">12.30</time></td>
+            <td>сижу на лекции</td>
           </tr>
           <tr>
-            <td><time datetime="12:00">12:00</time></td>
-            <td>Разбираю примеры на семинаре</td>
+            <td><time datetime="13:00">13.00</time> - <time datetime="14:20">14.20</time></td>
+            <td>активничаю на семинаре</td>
           </tr>
           <tr>
-            <td><time datetime="16:00">16:00</time></td>
-            <td>Делаю домашнее задание</td>
+            <td><time datetime="18:00">18.00</time></td>
+            <td>делаю домашнее задание</td>
           </tr>
         </tbody>
         <tfoot>
@@ -106,15 +103,16 @@
       <h2>Что пригодилось на практике</h2>
       <dl>
         <dt>HTML</dt>
-        <dd>Задаёт структуру страницы.</dd>
-        <dt>CSS</dt>
-        <dd>Помогает оформить текст и таблицу.</dd>
+        <dd>задаёт структуру страницы</dd>
+        <dt>Теги</dt>
+        <dd>позволяют добавлять различный функционал</dd>
       </dl>
     </aside>
   </main>
   <hr>
   <footer>
-    <address><a href="feedback.html">Оставить свой отзыв</a></address>
+    <p>Учебная работа по HTML.</p>
+    <address><a href="opros.html">Написать автору страницы</a></address>
   </footer>
 </body>
 </html>
