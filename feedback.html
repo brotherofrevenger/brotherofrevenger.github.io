@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Обратная связь</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Форма обратной связи к странице о моей учёбе в ВШЭ">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Обратная связь</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="feedback.html">Обратная связь</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section>
+      <h2>Оставить отзыв</h2>
+      <p><span class="note">Учебная форма.</span> Для проверки можно ввести пробные данные.</p>
+      <form action="feedback.html#form" method="get" id="form">
+        <p>
+          <label for="name">Имя</label><br>
+          <input type="text" name="name" id="name">
+        </p>
+        <p>
+          <label for="email">Электронная почта</label><br>
+          <input type="email" name="email" id="email" placeholder="name@example.com">
+        </p>
+        <p>
+          <label for="topic">Тема отзыва</label><br>
+          <select name="topic" id="topic">
+            <option value="">Выберите тему</option>
+            <optgroup label="О сайте">
+              <option value="home">Главная страница</option>
+              <option value="form">Форма обратной связи</option>
+            </optgroup>
+            <optgroup label="Об учёбе">
+              <option value="lessons">Лекции и семинары</option>
+              <option value="homework">Домашние задания</option>
+            </optgroup>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Вы учитесь в ВШЭ?</legend>
+          <input type="radio" name="student" id="student-yes" value="yes">
+          <label for="student-yes">Да</label><br>
+          <input type="radio" name="student" id="student-no" value="no">
+          <label for="student-no">Нет</label>
+        </fieldset>
+        <p>
+          <label for="message">Сообщение</label><br>
+          <textarea name="message" id="message"></textarea>
+        </p>
+        <p>
+          <input type="checkbox" name="reply" id="reply" value="yes">
+          <label for="reply">Можно ответить на указанную почту</label>
+        </p>
+        <div>
+          <button>Проверить поля</button>
+          <input type="reset" value="Очистить">
+        </div>
+      </form>
+    </section>
+  </main>
+  <hr>
+  <footer>
+    <p>Учебная работа по HTML.</p>
+  </footer>
+</body>
+</html>
