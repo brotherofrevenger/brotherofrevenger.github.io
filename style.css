@@ -2,8 +2,8 @@ body {
   width: 92%;
   max-width: 900px;
   margin: 20px auto;
-  background-color: #edf2f7;
-  color: #203047;
+  background-color: #eaf5f3;
+  color: #203a37;
   font-family: Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -12,8 +12,8 @@ body {
 header {
   min-height: 46px;
   padding: 20px 24px;
-  border-bottom: 4px solid #91b9df;
-  background-color: #173b62;
+  border-bottom: 4px solid #982267;
+  background-color: #006b68;
   color: white;
 }
 
@@ -32,7 +32,7 @@ h1 {
 }
 
 h2, h3, h4, h5, h6 {
-  color: #234d75;
+  color: #005b55;
 }
 
 h2 {
@@ -41,7 +41,7 @@ h2 {
 }
 
 nav {
-  background-color: #dce8f4;
+  background-color: #d9eeea;
 }
 
 nav > ul {
@@ -58,7 +58,7 @@ nav li + li {
 }
 
 a:link, a:visited {
-  color: #204e7b;
+  color: #005b55;
 }
 
 nav a {
@@ -69,23 +69,23 @@ nav a {
 }
 
 nav a.current {
-  background-color: #234d75;
+  background-color: #982267;
   color: white !important;
   font-weight: bold;
 }
 
 nav > ul a:hover {
-  background-color: #f3f8fc;
-  color: #173b62;
+  background-color: #f8e9f2;
+  color: #761650;
   text-decoration: underline;
 }
 
 nav a.current:hover {
-  background-color: #173b62;
+  background-color: #761650;
 }
 
 a:focus, input:focus, select:focus, textarea:focus, button:focus {
-  outline: 2px solid #34658b;
+  outline: 2px solid #982267;
 }
 
 main {
@@ -106,19 +106,19 @@ main.study > section:first-child {
 }
 
 article .intro::first-letter {
-  color: #245d8c;
+  color: #982267;
   font-size: 24px;
 }
 
 article .intro::first-line {
-  color: #173b62;
+  color: #005b55;
   font-variant: small-caps;
 }
 
 mark {
   padding: 0 3px;
-  background-color: #ffeba7;
-  color: #503410;
+  background-color: #f7d8ea;
+  color: #601245;
 }
 
 figure {
@@ -138,7 +138,7 @@ figure figcaption {
   right: 8px;
   bottom: 8px;
   padding: 4px 8px;
-  background-color: #173b62;
+  background-color: #006b68;
   color: white;
   font-style: italic;
   opacity: 0.94;
@@ -154,7 +154,7 @@ ol li + li {
 
 details {
   padding: 8px 12px;
-  background-color: #eef4fa;
+  background-color: #eaf5f3;
 }
 
 summary, button, input[type="reset"] {
@@ -174,19 +174,19 @@ table {
 
 th, td {
   padding: 6px 8px;
-  border: 1px solid #b8cbdc;
+  border: 1px solid #a8c9c4;
 }
 
 thead th {
-  background-color: #dce8f4;
+  background-color: #d9eeea;
   text-align: left;
 }
 
 main.study > aside {
   flex: 1;
   padding: 12px 14px;
-  border-left: 3px solid #91b9df;
-  background-color: #eef4fa;
+  border-left: 3px solid #982267;
+  background-color: #eaf5f3;
 }
 
 dt {
@@ -204,8 +204,8 @@ dd {
 
 #form {
   padding: 4px 14px 14px;
-  border: 1px solid #b8cbdc;
-  background-color: #f5f8fc;
+  border: 1px solid #a8c9c4;
+  background-color: #f3faf8;
 }
 
 input[type="text"], input[type="email"], select, textarea {
@@ -213,9 +213,9 @@ input[type="text"], input[type="email"], select, textarea {
   max-width: 360px;
   margin-top: 4px;
   padding: 6px 8px;
-  border: 1px solid #8da8c0;
+  border: 1px solid #6d9d97;
   background-color: white;
-  color: #203047;
+  color: #203a37;
   font-family: Arial, sans-serif;
   font-size: 16px;
 }
@@ -228,29 +228,29 @@ fieldset {
   max-width: 352px;
   border-style: solid;
   border-width: 1px;
-  border-color: #b8cbdc;
+  border-color: #a8c9c4;
 }
 
 button, input[type="reset"] {
   padding: 6px 10px;
-  border: 1px solid #234d75;
+  border: 1px solid #982267;
   font-size: 14px;
 }
 
 button {
-  background-color: #234d75;
+  background-color: #982267;
   color: white;
 }
 
 input[type="reset"] {
   background-color: white;
-  color: #234d75;
+  color: #982267;
 }
 
 hr {
   margin: 0;
   border: 0;
-  border-top: 1px solid #b8cbdc;
+  border-top: 1px solid #a8c9c4;
 }
 
 footer {
@@ -258,7 +258,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   padding: 12px 24px;
-  background-color: #dce8f4;
+  background-color: #d9eeea;
 }
 
 footer p {
@@ -271,7 +271,7 @@ footer a.up {
   bottom: 16px;
   z-index: 1;
   padding: 5px 9px;
-  background-color: #234d75;
+  background-color: #982267;
   color: white;
 }
 
