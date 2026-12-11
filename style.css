@@ -105,6 +105,20 @@ main.study > section:first-child {
   margin-bottom: 24px;
 }
 
+.lecture, main.poll-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.lecture-text, .lecture > figure {
+  width: 48%;
+}
+
+.lecture .intro {
+  margin-top: 0;
+}
+
 article .intro::first-letter {
   color: #982267;
   font-size: 24px;
@@ -142,6 +156,26 @@ figure figcaption {
   color: white;
   font-style: italic;
   opacity: 0.94;
+}
+
+figure.page-photo {
+  margin: 0;
+}
+
+.page-photo figcaption {
+  position: static;
+  padding: 8px 10px;
+  border-top: 3px solid #982267;
+  background-color: #eaf5f3;
+  color: #203a37;
+  font-style: normal;
+  opacity: 1;
+}
+
+.photo-credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
 }
 
 ol {
@@ -198,8 +232,12 @@ dd {
 }
 
 .poll {
+  width: 62%;
   max-width: 510px;
-  margin: 0 auto;
+}
+
+main.poll-main > .page-photo {
+  width: 34%;
 }
 
 #form {
@@ -311,8 +349,16 @@ footer a.up {
     margin-left: 0;
   }
 
-  main.study {
+  main.study, .lecture, main.poll-main {
     display: block;
+  }
+
+  .lecture-text, .lecture > figure, .poll, main.poll-main > .page-photo {
+    width: 100%;
+  }
+
+  .lecture > figure, main.poll-main > .page-photo {
+    margin-top: 14px;
   }
 
   #schedule {
