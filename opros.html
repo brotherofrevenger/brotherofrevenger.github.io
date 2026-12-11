@@ -5,33 +5,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Форма обратной связи к странице о моей учёбе в ВШЭ">
+  <link rel="stylesheet" href="style.css">
   <link rel="shortcut icon" href="image.png" type="image/png">
   <style>
-    textarea {
-      width: 300px;
-      max-width: 100%;
-      height: 80px;
+    #message {
+      min-height: 80px;
+      max-height: 220px;
     }
 
     span.note {
       color: #1b4075;
     }
+
+    legend {
+      padding: 0 6px;
+    }
   </style>
 </head>
 <body>
-  <header>
+  <header id="top" class="poll-header">
     <h1>Обратная связь</h1>
   </header>
   <nav>
     <ul>
       <li><a href="index.html">Главная</a></li>
-      <li><a href="opros.html">Обратная связь</a></li>
+      <li><a href="opros.html" class="current">Обратная связь</a></li>
     </ul>
   </nav>
   <main>
-    <section>
+    <section class="poll">
       <h2>Оставить отзыв</h2>
-      <p><span class="note">Учебная форма.</span> Для проверки можно ввести пробные данные.</p>
+      <p><span class="note" style="font-weight: bold;">Учебная форма.</span> Для проверки можно ввести пробные данные.</p>
       <form action="opros.html#form" method="get" id="form">
         <p>
           <label for="name">Имя</label><br>
@@ -56,7 +60,7 @@
           </select>
         </p>
         <fieldset>
-          <legend>Вы учитесь в ВШЭ?</legend>
+          <legend style="font-size: 15px;">Вы учитесь в ВШЭ?</legend>
           <input type="radio" name="student" id="student-yes" value="yes">
           <label for="student-yes">Да</label><br>
           <input type="radio" name="student" id="student-no" value="no">
@@ -79,7 +83,7 @@
   </main>
   <hr>
   <footer>
-    <p>Конец опроса.</p>
-  <footer>
+    <a href="#top" class="up">Наверх</a>
+  </footer>
 </body>
 </html>
