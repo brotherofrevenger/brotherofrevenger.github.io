@@ -5,8 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Небольшой рассказ о моей учёбе в ВШЭ">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
   <link rel="shortcut icon" href="image.png" type="image/png">
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" defer></script>
+  <script src="script.js" defer></script>
   <style>
     caption {
       font-style: italic;
@@ -30,6 +33,8 @@
     <ul>
       <li><a href="index.html" class="current">Главная</a></li>
       <li><a href="opros.html">Обратная связь</a></li>
+      <li><a href="#campus">Карта</a></li>
+      <li><a href="#author-chat">Чат</a></li>
     </ul>
   </nav>
   <main class="study">
@@ -107,6 +112,36 @@
         <dd>позволяют добавлять различный функционал</dd>
       </dl>
     </aside>
+
+    <div class="page-tools">
+      <section id="campus" aria-labelledby="campus-heading">
+        <h2 id="campus-heading">Где находится МИЭМ</h2>
+        <div id="campus-map" role="region" aria-label="Интерактивная карта МИЭМ НИУ ВШЭ" hidden></div>
+        <p id="map-status" role="status" hidden>Не удалось загрузить интерактивную карту.</p>
+        <noscript>Для просмотра карты включите JavaScript.</noscript>
+      </section>
+
+      <section id="author-chat" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Чат с Командиром Этого Сайта</h2>
+        <p class="chat-note">Ответы автоматические. Сообщения остаются в этой вкладке.</p>
+        <div id="chat-log" role="log" aria-label="Сообщения чата" tabindex="0">
+          <div class="chat-message">
+            <strong>Командир Этого Сайта</strong>
+            <div>Привет! Поговорим про змей, варанов, охоту, рыбалку, акул или крокодилов?</div>
+          </div>
+        </div>
+        <form id="chat-form" autocomplete="off">
+          <label for="chat-input">Сообщение</label>
+          <div class="chat-text">
+            <input id="chat-input" type="text" required disabled>
+            <button type="submit" id="chat-send" disabled>Отправить</button>
+          </div>
+          <button type="button" id="chat-voice" disabled>Записать голосовое</button>
+          <p id="chat-status" role="status"></p>
+        </form>
+        <noscript>Для работы чата включите JavaScript.</noscript>
+      </section>
+    </div>
   </main>
   <hr>
   <footer>
