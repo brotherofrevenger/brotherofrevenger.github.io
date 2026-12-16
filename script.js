@@ -7,40 +7,34 @@ window.onload = function () {
   const voiceButton = document.getElementById('chat-voice');
   const chatLog = document.getElementById('chat-log');
   const chatStatus = document.getElementById('chat-status');
+  const keywordDetails = document.getElementById('chat-keywords');
   const visitorName = 'Очередной Пользователь Сайта';
   const replyGroups = [
     {
       keywords: ['привет', 'здравствуй', 'здравствуйте', 'hello'],
       replies: [
-        'Привет! Командир на связи. Что обсудим — рыбалку или диких зверей?',
-        'Здорово! У тебя есть история про встречу с диким зверем?'
+        'Привет! Командир на связи. Что обсудим - рыбалку или походы?',
+        'Здорово! Как бы ты провёл выходные на природе?'
       ]
     },
     {
-      keywords: ['змея', 'змеи', 'змею', 'змей', 'змеях', 'змеями', 'уж', 'ужи', 'гадюка', 'гадюки', 'кобра', 'кобры', 'питон', 'питоны'],
+      keywords: ['гриб', 'грибы', 'гриба', 'грибов', 'грибах', 'грибами', 'грибочки', 'грибной', 'грибная', 'боровик', 'боровики', 'лисички'],
       replies: [
-        'Из змей я бы выбрал питона героем фильма. Свернулся под корягой, а все думают, что это реквизит.',
-        'Увидел бы змею на тропе — остановился бы и дал ей уползти. А ты когда-нибудь встречал змею в лесу?'
+        'Люблю ходить за грибами после дождя. В лесу тихо, и всё время кажется, что следующий гриб прямо за поворотом.',
+        'Самое приятное в походе за грибами - заметить первый гриб. У тебя есть любимое место в лесу?'
       ]
     },
     {
-      keywords: ['варан', 'варана', 'вараны', 'варанов', 'варане', 'варанах', 'комодский', 'комодского', 'комодские'],
+      keywords: ['поход', 'походы', 'походе', 'походов', 'походах', 'маршрут', 'маршруты', 'палатка', 'палатки', 'палатку', 'палатке', 'кемпинг', 'рюкзак', 'привал', 'костёр', 'костер', 'тропа', 'тропы', 'горы', 'горах'],
       replies: [
-        'Комодский варан выглядит так, будто его забыли убрать со съёмок фильма про динозавров.',
-        'Я бы посмотрел, как живут вараны в природе. Это тот случай, когда хороший зум очень кстати.'
-      ]
-    },
-    {
-      keywords: ['охота', 'охоту', 'охоте', 'охоты', 'охотой', 'охотник', 'охотники', 'охотился'],
-      replies: [
-        'В охотничьих историях мне больше всего нравится ожидание. Сидишь тихо, и вдруг в кустах что-то шуршит.',
-        'Мне ближе фотоохота. Представь, каково поймать в кадр лося, который вышел из утреннего тумана.'
+        'Моя любимая часть похода - привал с горячим чаем. Чуть посидишь, и снова хочется идти.',
+        'Я бы выбрал тропу до озера и остался там на ночь в палатке. А ты предпочитаешь поход на день или с ночёвкой?'
       ]
     },
     {
       keywords: ['рыбалка', 'рыбалку', 'рыбалке', 'рыбалки', 'рыба', 'рыбу', 'рыбы', 'улов', 'клёв', 'клев', 'щука', 'окунь'],
       replies: [
-        'Самая большая рыба в любой рыбацкой байке — та, которая сорвалась.',
+        'Самая большая рыба в любой рыбацкой байке - та, которая сорвалась.',
         'Если выбирать место для рыбалки, я бы сел у реки на рассвете. А ты за реку или за озеро?'
       ]
     },
@@ -65,6 +59,20 @@ window.onload = function () {
   chatInput.disabled = false;
   sendButton.disabled = false;
 
+  if (keywordDetails) {
+    const keywordSummary = keywordDetails.querySelector('summary');
+    const keywordList = keywordDetails.querySelector('ul');
+    const keywordExamples = [];
+    for (const group of replyGroups) {
+      keywordExamples.push(group.keywords[0]);
+      const item = document.createElement('li');
+      item.textContent = group.keywords.join(', ');
+      keywordList.appendChild(item);
+    }
+    keywordSummary.textContent = 'Ключевые слова — ' + keywordExamples.join(', ');
+    keywordDetails.hidden = false;
+  }
+
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
     voiceButton.addEventListener('click', recordVoiceMessage);
     voiceButton.disabled = false;
@@ -76,10 +84,25 @@ window.onload = function () {
     const miem = [55.8034302, 37.4099802];
     mapElement.hidden = false;
     const map = L.map(mapElement, { scrollWheelZoom: false }).setView(miem, 15);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
-    }).addTo(map);
+    });
+    tileLayer.on('tileerror', function (event) {
+      const tile = event.tile;
+      const retryCount = Number(tile.dataset.retryCount || 0);
+      if (retryCount >= 2) {
+        return;
+      }
+
+      const tileUrl = new URL(tile.src);
+      const subdomains = 'abc';
+      const subdomain = subdomains.indexOf(tileUrl.hostname[0]);
+      tileUrl.hostname = subdomains[(subdomain + 1) % subdomains.length] + '.tile.openstreetmap.org';
+      tile.dataset.retryCount = retryCount + 1;
+      tile.src = tileUrl.href;
+    });
+    tileLayer.addTo(map);
     L.marker(miem, { alt: 'МИЭМ НИУ ВШЭ' }).addTo(map).bindPopup('МИЭМ НИУ ВШЭ');
   } else {
     mapStatus.hidden = false;
