@@ -75,7 +75,7 @@ window.onload = function () {
       item.textContent = group.keywords.join(', ');
       keywordList.appendChild(item);
     }
-    keywordSummary.textContent = 'Ключевые слова — ' + keywordExamples.join(', ');
+    keywordSummary.textContent = 'Ключевые слова - ' + keywordExamples.join(', ');
     keywordDetails.hidden = false;
   }
 
