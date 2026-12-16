@@ -123,17 +123,21 @@
 
       <section id="author-chat" aria-labelledby="chat-heading">
         <h2 id="chat-heading">Чат с Командиром Этого Сайта</h2>
-        <p class="chat-note">Ответы автоматические. Сообщения остаются в этой вкладке.</p>
+        <p class="chat-note">Командир отвечает на ключевые слова. Сообщения остаются в этой вкладке.</p>
+        <details id="chat-keywords" class="chat-note" hidden>
+          <summary id="chat-keyword-summary">Ключевые слова</summary>
+          <ul></ul>
+        </details>
         <div id="chat-log" role="log" aria-label="Сообщения чата" tabindex="0">
           <div class="chat-message">
             <strong>Командир Этого Сайта</strong>
-            <div>Привет! Поговорим про змей, варанов, охоту, рыбалку, акул или крокодилов?</div>
+            <div>Привет! Поговорим о рыбалке, грибах, походах, акулах или крокодилах?</div>
           </div>
         </div>
         <form id="chat-form" autocomplete="off">
           <label for="chat-input">Сообщение</label>
           <div class="chat-text">
-            <input id="chat-input" type="text" required disabled>
+            <input id="chat-input" type="text" aria-describedby="chat-keyword-summary" required disabled>
             <button type="submit" id="chat-send" disabled>Отправить</button>
           </div>
           <button type="button" id="chat-voice" disabled>Записать голосовое</button>
